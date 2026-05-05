@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXÉ — Premium Fashion</title>
+  <meta name="description" content="Discover the latest fashion trends at LUXÉ. Shop curated collections of premium clothing, accessories, and more.">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">LUX<span>É</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#" onclick="openModal('loginModal');return false">Login</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <div class="settings-bar">
+          <select id="langSwitcher" title="Language">
+            <option value="en">EN</option>
+            <option value="hi">हिंदी</option>
+            <option value="fr">FR</option>
+            <option value="es">ES</option>
+          </select>
+          <select id="currencySwitcher" title="Currency">
+            <option value="USD">$ USD</option>
+            <option value="INR">₹ INR</option>
+            <option value="EUR">€ EUR</option>
+            <option value="GBP">£ GBP</option>
+          </select>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <button id="searchToggle" title="Search"><i class="fas fa-search"></i></button>
+        <button id="visualSearchBtn" title="Visual Search"><i class="fas fa-camera"></i></button>
+        <button style="position:relative" id="wishlistBtn" title="Wishlist"><i class="fas fa-heart"></i><span class="wishlist-count" id="wishlistCount" style="display:none">0</span></button>
+        <button style="position:relative" id="cartBtn" title="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cartCount">0</span></button>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=80')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 data-i18n="hero_title">The New Season Collection</h1>
+      <p data-i18n="hero_sub">Discover curated styles that define modern elegance. Timeless fashion for the contemporary you.</p>
+      <a href="#shop" class="btn btn-primary" data-i18n="hero_btn">Shop Now <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="hero-dots" id="heroDots">
+      <span class="active" data-index="0"></span>
+      <span data-index="1"></span>
+      <span data-index="2"></span>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 data-i18n="cat_title">Shop by Category</h2>
+        <p data-i18n="cat_sub">Explore our curated collections</p>
+        <div class="line"></div>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card fade-up" onclick="filterByCategory('women')">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=80" alt="Women" loading="lazy">
+          <div class="cat-overlay"><h3 data-i18n="cat_women">Women</h3></div>
+        </div>
+        <div class="cat-card fade-up" onclick="filterByCategory('men')">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Men" loading="lazy">
+          <div class="cat-overlay"><h3 data-i18n="cat_men">Men</h3></div>
+        </div>
+        <div class="cat-card fade-up" onclick="filterByCategory('accessories')">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Accessories" loading="lazy">
+          <div class="cat-overlay"><h3 data-i18n="cat_acc">Accessories</h3></div>
+        </div>
+        <div class="cat-card fade-up" onclick="filterByCategory('footwear')">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Footwear" loading="lazy">
+          <div class="cat-overlay"><h3 data-i18n="cat_foot">Footwear</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRENDING / SHOP ===== -->
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 data-i18n="trending_title">Trending Now</h2>
+        <p data-i18n="trending_sub">Handpicked styles loved by everyone</p>
+        <div class="line"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar fade-up">
+        <div class="filters-left">
+          <select class="filter-select" id="filterCategory">
+            <option value="all" data-i18n="f_all">All Categories</option>
+            <option value="women" data-i18n="cat_women">Women</option>
+            <option value="men" data-i18n="cat_men">Men</option>
+            <option value="accessories" data-i18n="cat_acc">Accessories</option>
+            <option value="footwear" data-i18n="cat_foot">Footwear</option>
+          </select>
+          <select class="filter-select" id="filterPrice">
+            <option value="all">Price Range</option>
+            <option value="0-50">Under $50</option>
+            <option value="50-100">$50 – $100</option>
+            <option value="100-200">$100 – $200</option>
+            <option value="200+">$200+</option>
+          </select>
+          <select class="filter-select" id="filterSize">
+            <option value="all">Size</option>
+            <option value="XS">XS</option><option value="S">S</option>
+            <option value="M">M</option><option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <select class="filter-select" id="filterColor">
+            <option value="all">Color</option>
+            <option value="black">Black</option><option value="white">White</option>
+            <option value="beige">Beige</option><option value="blue">Blue</option>
+            <option value="red">Red</option>
+          </select>
+        </div>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search products..." data-i18n-placeholder="search_placeholder">
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Products injected by JS -->
+      </div>
+
+      <!-- AI Recommended -->
+      <div class="recommended fade-up" style="margin-top:60px">
+        <div class="section-header" style="margin-bottom:24px">
+          <h2 data-i18n="rec_title"><i class="fas fa-magic" style="color:var(--accent)"></i> Recommended For You</h2>
+          <p data-i18n="rec_sub">Based on your style preferences</p>
+        </div>
+        <div class="scroll-row" id="recommendedRow">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEW ARRIVALS ===== -->
+  <section class="section" id="newArrivals" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 data-i18n="new_title">New Arrivals</h2>
+        <p data-i18n="new_sub">Fresh drops, just for you</p>
+        <div class="line"></div>
+      </div>
+      <div class="products-grid" id="newArrivalsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 data-i18n="rev_title">What Our Customers Say</h2>
+        <p data-i18n="rev_sub">Real stories from real people</p>
+        <div class="line"></div>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="section">
+    <div class="newsletter fade-up">
+      <h2 data-i18n="news_title">Stay in the Loop</h2>
+      <p data-i18n="news_sub">Subscribe for exclusive offers, new arrivals, and style tips.</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Enter your email" required data-i18n-placeholder="news_placeholder">
+        <button type="submit" data-i18n="news_btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="logo" style="margin-bottom:12px">LUX<span>É</span></h4>
+          <p style="color:var(--text2);font-size:.9rem;margin-bottom:16px" data-i18n="footer_about">Premium fashion for the modern individual. Quality meets style.</p>
+          <div class="footer-social">
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_shop">Shop</h4>
+          <a href="#">Women</a><a href="#">Men</a><a href="#">Accessories</a><a href="#">Footwear</a><a href="#">Sale</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_help">Help</h4>
+          <a href="#">Customer Service</a><a href="#">Shipping & Returns</a><a href="#">Size Guide</a><a href="#">FAQs</a><a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_company">Company</h4>
+          <a href="#">About Us</a><a href="#">Careers</a><a href="#">Sustainability</a><a href="#">Press</a><a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 LUXÉ. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3 data-i18n="cart_title">Shopping Bag</h3>
+      <span class="cart-close" id="cartClose"><i class="fas fa-times"></i></span>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <p data-i18n="cart_empty">Your bag is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span data-i18n="cart_total">Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" onclick="goToCheckout()" data-i18n="cart_checkout">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <span class="close-modal" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></span>
+      <h2 data-i18n="login_title">Welcome Back</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label data-i18n="login_email">Email</label>
+          <input type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="login_pass">Password</label>
+          <input type="password" placeholder="••••••••" required>
+        </div>
+        <button class="btn btn-primary" type="submit" data-i18n="login_btn">Sign In</button>
+      </form>
+      <p data-i18n="login_signup">Don't have an account? <a href="#" onclick="showToast('Sign-up coming soon!');return false">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- ===== VISUAL SEARCH MODAL ===== -->
+  <div class="modal-overlay" id="visualSearchModal">
+    <div class="modal visual-search-modal">
+      <span class="close-modal" onclick="closeModal('visualSearchModal')"><i class="fas fa-times"></i></span>
+      <h2 data-i18n="vs_title">Visual Search</h2>
+      <p style="color:var(--text2)" data-i18n="vs_sub">Upload a photo to find similar styles</p>
+      <div class="upload-area" id="uploadArea">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p data-i18n="vs_upload">Drag & drop an image or click to browse</p>
+        <input type="file" accept="image/*" id="imageUpload" style="display:none" onchange="handleImageUpload(event)">
+      </div>
+      <div id="uploadPreview" style="display:none;margin-top:16px">
+        <img id="previewImg" style="max-height:200px;border-radius:8px;margin:0 auto">
+        <p style="margin-top:12px;color:var(--accent);font-weight:600">🔍 Finding similar styles...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT PAGE ===== -->
+  <div class="checkout-page" id="checkoutPage">
+    <div class="container">
+      <div class="section-header"><h2 data-i18n="checkout_title">Checkout</h2><div class="line"></div></div>
+      <div class="checkout-grid">
+        <div class="checkout-section">
+          <h3 data-i18n="checkout_shipping">Shipping Details</h3>
+          <form id="checkoutForm" onsubmit="placeOrder(event)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group"><label>First Name</label><input type="text" required placeholder="John"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" required placeholder="Doe"></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+            <div class="form-group"><label>Address</label><input type="text" required placeholder="123 Fashion St"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group"><label>City</label><input type="text" required placeholder="New York"></div>
+              <div class="form-group"><label>ZIP Code</label><input type="text" required placeholder="10001"></div>
+            </div>
+            <h3 style="margin:24px 0 16px" data-i18n="checkout_payment">Payment</h3>
+            <div class="form-group"><label>Card Number</label><input type="text" required placeholder="•••• •••• •••• ••••" maxlength="19"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group"><label>Expiry</label><input type="text" required placeholder="MM/YY" maxlength="5"></div>
+              <div class="form-group"><label>CVV</label><input type="text" required placeholder="•••" maxlength="4"></div>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;margin-top:12px" data-i18n="checkout_place">Place Order <i class="fas fa-lock"></i></button>
+          </form>
+        </div>
+        <div class="checkout-section">
+          <h3 data-i18n="checkout_summary">Order Summary</h3>
+          <div id="checkoutItems"></div>
+          <div class="order-total"><span>Total</span><span id="checkoutTotal">$0.00</span></div>
+          <button class="btn btn-outline" style="width:100%;justify-content:center;border-color:var(--border);color:var(--text);margin-top:12px" onclick="backToShop()">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHAT WIDGET ===== -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-box-header">
+        <h4><i class="fas fa-headset"></i> LUXÉ Support</h4>
+        <span style="cursor:pointer" onclick="toggleChat()"><i class="fas fa-times"></i></span>
+      </div>
+      <div class="chat-box-body" id="chatBody">
+        <div class="chat-msg bot">Hi! 👋 Welcome to LUXÉ. How can I help you today?</div>
+      </div>
+      <div class="chat-box-footer">
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <button class="chat-btn" onclick="toggleChat()"><i class="fas fa-comment-dots"></i></button>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
